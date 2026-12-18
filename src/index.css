@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --bg: #050505;
+  --fg: #f4f3ef;
+  --muted: rgba(244, 243, 239, 0.52);
+  --faint: rgba(244, 243, 239, 0.28);
+  --line: rgba(244, 243, 239, 0.12);
+  --pill: rgba(255, 255, 255, 0.09);
+  --pill-hover: rgba(255, 255, 255, 0.16);
+  --solid: #f4f3ef;
+  --solid-fg: #0a0a0a;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #e8e7e4;
+  --fg: #0a0a0a;
+  --muted: rgba(10, 10, 10, 0.5);
+  --faint: rgba(10, 10, 10, 0.28);
+  --line: rgba(10, 10, 10, 0.12);
+  --pill: rgba(255, 255, 255, 0.62);
+  --pill-hover: rgba(255, 255, 255, 0.95);
+  --solid: #0a0a0a;
+  --solid-fg: #f4f3ef;
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-variation-settings: 'opsz' 14;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+::selection { background: var(--fg); color: var(--bg); }
+
+.display {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.ui { font-weight: 600; letter-spacing: -0.01em; }
+.hide-cursor, .hide-cursor * { cursor: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(24px); filter: blur(8px) } to { opacity: 1; transform: none; filter: none } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
